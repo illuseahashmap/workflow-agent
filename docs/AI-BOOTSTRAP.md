@@ -167,3 +167,5 @@ Windows 可用 `py -3 scripts/test-local.py --suite all --p17`。入口先核对
 交接时记录：三个仓库提交、采用的运行方式、端口、初始化/升级路径、已完成的验收、跳过项及原因。不要记录真实秘密。新增环境变量、依赖、初始化数据或迁移后，同时更新本指南、相应样例及验证记录。
 
 本次统一入口的实测范围与结果见 [接手入口验收记录](AI-BOOTSTRAP-VALIDATION.md)。
+
+本机修改代码、远端执行 RAG400 评测并回传结果，使用后端的 [远端评测说明](../workflow-agent-service/docs/operations/remote-rag-evaluation.md)。完整 400 题已随项目交付，原保留题不再是未曝光盲测；该付费模型评测入口独立于本页的无模型测试入口。
