@@ -3,7 +3,7 @@
   "date": "2026-11-28",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "ef333aa283203813239c392877133b692bdd7e55",
+    "workflow-agent-service": "203ae03bcf61e7afcc1a5286da1cb2d5bac0d16b",
     "workflow-agent-web": "1557c7892920f2b2bc65564904c178c6e078fefe"
   },
   "acceptance": "workflow-agent-service/docs/quality/branch-integration-20261128.md"
