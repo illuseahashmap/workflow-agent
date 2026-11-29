@@ -3,8 +3,8 @@
   "date": "2026-11-29",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "5af64c89e94d7c75f89acf8eb89483e773a57c77",
-    "workflow-agent-web": "1557c7892920f2b2bc65564904c178c6e078fefe"
+    "workflow-agent-service": "bf813f946d10b5a06ed0f972bbcb955fd032f1fe",
+    "workflow-agent-web": "0840ba3478e714a8d8864c4e400cc80fa64a2f24"
   },
-  "acceptance": "workflow-agent-service/docs/quality/branch-integration-20261128.md"
+  "acceptance": "workflow-agent-service/docs/quality/support-langgraph-demo-20261129.md"
 }

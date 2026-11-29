@@ -177,3 +177,9 @@ RAG400-v3 的真实 Ark 向量已随后端分支交付，可不配置 Embedding 
 ## 客户故障升级 RAG 演示
 
 完整数据和安装入口见后端 [演示手册](../workflow-agent-service/docs/operations/support-rag-demo.md)。固定一线/二线/服务负责人，Agent 只检索依据、核对材料；通过 API 安装和显式启动五张合成工单，不导入业务 SQL 或覆盖原财务流程。Compose 已透传 `WORKFLOW_KNOWLEDGE_INGESTION_ENABLED` 与 `WORKFLOW_KNOWLEDGE_RETRIEVAL_ENABLED`，默认 false，演示时在 .env 中启用后重建 backend。
+
+## LangGraph 并行演示与完整检查点历史
+
+本轮同时保留原生演示与 LangGraph 演示。数据包、三场景输入、固定负责人配置、图安装器和真实模型/暂停恢复/取消验收见 [LangGraph 演示](../workflow-agent-service/docs/operations/support-langgraph-demo.md) 及 [验收报告](../workflow-agent-service/docs/quality/support-langgraph-demo-20261129.md)。演示数据已随后端交付，通过 API 安装，不导入本机业务账本或使用本机固定数据库 ID。
+
+完整检查点历史需要配置独立只读服务，见 [检查点历史部署](../workflow-agent-service/docs/operations/langgraph-checkpoint-history.md)。只读角色 SQL 在 `workflow-agent-service/scripts/langgraph-checkpoint-reader.sql`，环境键模板在后端 `.env.example`。Java 的历史服务 URL/Token 与 Python 的端口/Token/只读 DSN 必须按目标部署分别注入；根 Compose 不会自动创建该服务，也不自动读取后端 `.env.example`。未配置时页面明确显示未配置，其他详情功能继续可用。真实密码、Token、连接串和本机安装 state 不随仓库分发。
