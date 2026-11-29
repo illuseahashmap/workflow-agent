@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "203ae03bcf61e7afcc1a5286da1cb2d5bac0d16b",
+    "workflow-agent-service": "e9cd01017dc5427b75debf3e584a069e3ff027b7",
     "workflow-agent-web": "1557c7892920f2b2bc65564904c178c6e078fefe"
   },
   "acceptance": "workflow-agent-service/docs/quality/branch-integration-20261128.md"
