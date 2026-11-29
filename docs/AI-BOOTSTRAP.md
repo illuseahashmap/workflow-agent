@@ -171,3 +171,5 @@ Windows 可用 `py -3 scripts/test-local.py --suite all --p17`。入口先核对
 本机修改代码、远端执行 RAG400 评测并回传结果，使用后端的 [远端评测说明](../workflow-agent-service/docs/operations/remote-rag-evaluation.md)。新版 rag400-v3 完整 400 题已随项目交付；默认运行 DEV + CALIBRATION 的 280 题，对比关键词、向量、RRF 混合与查询扩展四组。原保留题不再是未曝光盲测，且远端已主动中止，必须显式选择才能重跑。支持独立 Docker 数据库或通过 --database-config 指向专用原生 PostgreSQL + pgvector；配置保存在仓库和结果目录之外。无密钥接线验收使用 --fixture-models，不能将其成绩作为模型质量。该评测入口独立于本页的无模型测试入口，真实 Embedding 和辅助查询也会产生费用。旧 v1 结果保留，新版必须重跑基线。
 
 RAG400-v3 的真实 Ark 向量已随后端分支交付，可不配置 Embedding Key 直接重建测试索引并运行关键词、向量、RRF 三组。配置和零补算验证见 [向量缓存复用](../workflow-agent-service/docs/operations/reusable-rag-embeddings.md)。本次冻结的 DEV / CALIBRATION 辅助查询也已补齐真实向量，扩展缓存共 1481 条，可按复用文档新建四组批次；重新生成不同辅助问题仍须补算。回答和评分另用聊天模型。回传分析与已修问题见 [2026-11-29 评测复核](../workflow-agent-service/docs/quality/rag400-v3-remote-review-20261129.md)。
+
+远端四组评测统一使用后端 `scripts/rag400/run-fourway.py`，配置一次仓库外目录、每轮更换输出目录即可。执行与回传只维护在 [固定执行入口](../workflow-agent-service/docs/operations/remote-rag-evaluation.md)，不要从旧聊天或历史报告复制长命令。当前金标修订与短引用协议见 [评分及引用修复验收](../workflow-agent-service/docs/quality/rag400-v3-scoring-citation-review-20261129.md)；新批次不得与旧 89% 直接计算产品提升。
