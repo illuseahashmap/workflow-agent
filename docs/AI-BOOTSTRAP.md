@@ -173,3 +173,7 @@ Windows 可用 `py -3 scripts/test-local.py --suite all --p17`。入口先核对
 RAG400-v3 的真实 Ark 向量已随后端分支交付，可不配置 Embedding Key 直接重建测试索引并运行关键词、向量、RRF 三组。配置和零补算验证见 [向量缓存复用](../workflow-agent-service/docs/operations/reusable-rag-embeddings.md)。本次冻结的 DEV / CALIBRATION 辅助查询也已补齐真实向量，扩展缓存共 1481 条，可按复用文档新建四组批次；重新生成不同辅助问题仍须补算。回答和评分另用聊天模型。回传分析与已修问题见 [2026-11-29 评测复核](../workflow-agent-service/docs/quality/rag400-v3-remote-review-20261129.md)。
 
 远端四组评测统一使用后端 `scripts/rag400/run-fourway.py`，配置一次仓库外目录、每轮更换输出目录即可。执行与回传只维护在 [固定执行入口](../workflow-agent-service/docs/operations/remote-rag-evaluation.md)，不要从旧聊天或历史报告复制长命令。当前金标修订与短引用协议见 [评分及引用修复验收](../workflow-agent-service/docs/quality/rag400-v3-scoring-citation-review-20261129.md)；新批次不得与旧 89% 直接计算产品提升。
+
+## 客户故障升级 RAG 演示
+
+完整数据和安装入口见后端 [演示手册](../workflow-agent-service/docs/operations/support-rag-demo.md)。固定一线/二线/服务负责人，Agent 只检索依据、核对材料；通过 API 安装和显式启动五张合成工单，不导入业务 SQL 或覆盖原财务流程。Compose 已透传 `WORKFLOW_KNOWLEDGE_INGESTION_ENABLED` 与 `WORKFLOW_KNOWLEDGE_RETRIEVAL_ENABLED`，默认 false，演示时在 .env 中启用后重建 backend。
