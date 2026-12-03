@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-11-29",
+  "date": "2026-12-03",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "bf813f946d10b5a06ed0f972bbcb955fd032f1fe",
-    "workflow-agent-web": "0840ba3478e714a8d8864c4e400cc80fa64a2f24"
+    "workflow-agent-service": "43f415c952561ff821e899036dd6371336a6b875",
+    "workflow-agent-web": "e1f3a810f5488a553b6ff9f21344900e2ef2db67"
   },
-  "acceptance": "workflow-agent-service/docs/quality/support-langgraph-demo-20261129.md"
+  "acceptance": "workflow-agent-service/docs/quality/run-memory-v2-regression.md"
 }

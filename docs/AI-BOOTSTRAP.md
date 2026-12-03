@@ -1,6 +1,6 @@
 # AI 接手：从克隆到首次运行
 
-维护日期：2026-11-28。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
+维护日期：2026-12-03。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
 
 ## 1. 确认拿到完整代码
 
@@ -183,3 +183,12 @@ RAG400-v3 的真实 Ark 向量已随后端分支交付，可不配置 Embedding 
 本轮同时保留原生演示与 LangGraph 演示。数据包、三场景输入、固定负责人配置、图安装器和真实模型/暂停恢复/取消验收见 [LangGraph 演示](../workflow-agent-service/docs/operations/support-langgraph-demo.md) 及 [验收报告](../workflow-agent-service/docs/quality/support-langgraph-demo-20261129.md)。演示数据已随后端交付，通过 API 安装，不导入本机业务账本或使用本机固定数据库 ID。
 
 完整检查点历史需要配置独立只读服务，见 [检查点历史部署](../workflow-agent-service/docs/operations/langgraph-checkpoint-history.md)。只读角色 SQL 在 `workflow-agent-service/scripts/langgraph-checkpoint-reader.sql`，环境键模板在后端 `.env.example`。Java 的历史服务 URL/Token 与 Python 的端口/Token/只读 DSN 必须按目标部署分别注入；根 Compose 不会自动创建该服务，也不自动读取后端 `.env.example`。未配置时页面明确显示未配置，其他详情功能继续可用。真实密码、Token、连接串和本机安装 state 不随仓库分发。
+
+
+## 运行记忆 v2 与自动邻片
+
+本版新增V86迁移、运行内原始历史搜索、固定游标分页、上下文预算和结构化笔记。仍须显式发布policy2版本并部署受信artifact manifest；旧演示和旧Run不自动切换。完整配置、迁移/恢复边界和模型窗口核验见[运行记忆部署](../workflow-agent-service/docs/operations/run-memory-v2.md)。Python Worker需完整源码目录及锁文件，Java和Python分别注入GRAPH_MEMORY_MANIFEST；根Compose不自动创建Worker或挂载manifest。
+
+知识检索可单独通过根.env的WORKFLOW_KNOWLEDGE_RETRIEVAL_ADJACENT_ENABLED=true启用自动邻片，Compose已透传该键及32768字节默认上限，默认关闭。无需重切语料或重算现有向量。发布前重建backend使配置生效，不在同一评测批次中途切换。
+
+远端统一按[邻片与压缩验证](../workflow-agent-service/docs/operations/remote-memory-evaluation.md)执行：邻片开/关各四组、A固定证据压缩诊断、B真实Java+LangGraph链路分别报告。提供60个固定场景（21个EXCEPTION），名单及金标仍需独立人工复核；本机组件测试不等于模型正确率。交付/已知边界见[本轮记录](../workflow-agent-service/docs/quality/run-memory-v2-regression.md)。
