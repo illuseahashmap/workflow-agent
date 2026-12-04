@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "43f415c952561ff821e899036dd6371336a6b875",
+    "workflow-agent-service": "2458669521041d7c248da442c97138b834c5e3a9",
     "workflow-agent-web": "e1f3a810f5488a553b6ff9f21344900e2ef2db67"
   },
-  "acceptance": "workflow-agent-service/docs/quality/run-memory-v2-regression.md"
+  "acceptance": "workflow-agent-service/docs/quality/adjacent-followup-regression-20261204.md"
 }

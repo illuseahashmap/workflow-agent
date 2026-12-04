@@ -1,6 +1,10 @@
 # AI 接手：从克隆到首次运行
 
-维护日期：2026-12-03。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
+维护日期：2026-12-04。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
+
+本次新增邻片超长持久回读与关系观察，Flyway 自动升级至 V88。旧 NATIVE/policy 1 不启用新分页；已有 AgentVersion 不自动切换。启用新路径需已配置的 LangGraph policy 2 和受信 manifest，沿用现有向量与分片。
+
+远端真实验证读 [固定执行说明](../workflow-agent-service/docs/operations/remote-adjacent-evaluation.md)，本次本机没有调用真实模型。生产关系默认 OBSERVE，本地规则不等于模型语义判断；不要仅凭诊断平均分开启过滤。独立数据库回归及限制见 [本轮验收](../workflow-agent-service/docs/quality/adjacent-followup-regression-20261204.md)。
 
 ## 1. 确认拿到完整代码
 
