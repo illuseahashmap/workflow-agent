@@ -2,7 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-Workflow Agent is an open-source, Java-first enterprise Human-Agent Workflow platform built on Flowable OSS. It is built around Flowable 8, Spring Boot 4, Java 25, Vue 3, PostgreSQL, and Redis.
+Workflow Agent is a Java-first platform for business workflows that combine automation, AI agents, and human approvals. BPMN owns the business state and determines when an agent can act, when to wait for approval, and how work resumes after a failure.
+
+[Quick start with Docker Compose](#quick-start)
+
+<p><img src="docs/images/process-tracking.png" alt="Workflow Agent process execution tracking" width="860"></p>
+
+Built with Flowable 8, Spring Boot 4, Java 25, Vue 3, PostgreSQL, and Redis.
 
 > Development status: this project is under active development. The multi-tenant workflow platform, BPMN management UI, Agent definitions, Provider configuration, controlled tool execution, and durable Agent run ledger are available. Production hardening continues around recovery, quotas, and observability.
 >
@@ -46,7 +52,7 @@ See the [product positioning and goals](docs/product-positioning-and-goals.zh-CN
 
 ### Execution tracking
 
-<p><img src="docs/images/process-tracking.png" alt="Execution tracking"></p>
+[Open the execution tracking screenshot](docs/images/process-tracking.png)
 
 ### Tenant access control
 

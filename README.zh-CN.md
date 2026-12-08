@@ -2,7 +2,13 @@
 
 [English](README.md)
 
-Workflow Agent 是一个基于 Flowable OSS 的开源、Java-first 企业人机协作工作流平台，技术基线为 Flowable 8、Spring Boot 4、Java 25、Vue 3、PostgreSQL 和 Redis。
+Workflow Agent 是一个面向企业业务流程的 Java 工作流平台，将自动化处理、AI Agent 和人工审批纳入同一流程。BPMN 负责保存业务状态，并决定 Agent 何时执行、何时等待审批，以及失败后如何恢复。
+
+[用 Docker Compose 快速启动](#快速启动)
+
+<p><img src="docs/images/process-tracking.png" alt="Workflow Agent 流程执行跟踪" width="860"></p>
+
+技术栈包括 Flowable 8、Spring Boot 4、Java 25、Vue 3、PostgreSQL 和 Redis。
 
 > 开发状态：项目正在持续开发中。多租户工作流平台、BPMN 管理界面、Agent 定义、Provider 配置、受治理的工具执行和持久化 Agent 运行账本已经具备；恢复、配额和可观测性等生产级能力仍在持续加固。
 >
@@ -46,7 +52,7 @@ Workflow Agent 是一个基于 Flowable OSS 的开源、Java-first 企业人机�
 
 ### 流程执行跟踪
 
-<p><img src="docs/images/process-tracking.png" alt="流程执行跟踪"></p>
+[查看流程执行跟踪截图](docs/images/process-tracking.png)
 
 ### 租户与成员权限管理
 
