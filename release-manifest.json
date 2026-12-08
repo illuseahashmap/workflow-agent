@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "62b5c1a12636a8dfe244cd195cd45b4b05da0750",
-    "workflow-agent-web": "e1f3a810f5488a553b6ff9f21344900e2ef2db67"
+    "workflow-agent-service": "45e792f705f325cf8a076d7ce1515e32a8940639",
+    "workflow-agent-web": "a9c691cfb8f377ef6d3b29cf9cdd9bbb23743a18"
   },
-  "acceptance": "workflow-agent-service/docs/quality/output-summary-budget-regression-20261207.md"
+  "acceptance": "docs/main-integration-20261208.md"
 }
