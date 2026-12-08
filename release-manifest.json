@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "productionReady": false,
+  "repositories": {
+    "workflow-agent-service": "45e792f705f325cf8a076d7ce1515e32a8940639",
+    "workflow-agent-web": "a9c691cfb8f377ef6d3b29cf9cdd9bbb23743a18"
+  },
+  "acceptance": "docs/main-integration-20261208.md"
+}

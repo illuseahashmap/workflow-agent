@@ -100,6 +100,8 @@ flowchart LR
 
 ## 快速启动
 
+AI 接手请先读 [环境安装与首次启动指南](docs/AI-BOOTSTRAP.md) 和 [AGENTS.md](AGENTS.md)，涵盖配置、SQL/基础数据初始化、旧库升级、可选 LangGraph 与验收。
+
 环境要求：Git、Docker Engine、Docker Compose。
 
 ```bash
@@ -153,3 +155,6 @@ workflow-agent
 ## 许可证
 
 项目尚未选定许可证。在许可证文件加入前，公开可见的源码不代表已经授予生产再分发权利。
+
+
+[2026-11-27 集成交付与验收边界](docs/integration-release-20261127.md)
