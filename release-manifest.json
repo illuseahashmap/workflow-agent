@@ -3,8 +3,8 @@
   "date": "2026-12-26",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "f03829869a7744e895e653594bd0ab2dd8180c73",
-    "workflow-agent-web": "a9c691cfb8f377ef6d3b29cf9cdd9bbb23743a18"
+    "workflow-agent-service": "64b26d4f37e07bd87f55cba365f60573874a27e2",
+    "workflow-agent-web": "5ed1b211b1b7a75a23c69003237b42bd7d931ce2"
   },
-  "acceptance": "docs/graph-review-20261226.md"
+  "acceptance": "docs/tool-policy-v91.md"
 }

@@ -2,13 +2,13 @@
 
 维护日期：2026-12-26。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
 
-本次包含独立原文核验、工具参数修复和三轮审查后的修改。Flyway 自动升级至 V90，Flowable 建表等待迁移完成。旧版本保持原配置，工具参数修复需显式授权。上轮失败后遗留引擎表且无迁移历史的测试库请保留，使用新空库复测。不要开启自动 baseline。按[原文核验远端说明](../workflow-agent-service/docs/operations/remote-evidence-verification.md)运行离线测试和独立演示，默认复用主模型和密钥。发布前先排空旧版本正在核验的 Run，参见[审查及验证范围](../workflow-agent-service/docs/quality/graph-review-20261226.md)。
+本轮按[版本工具策略与验收范围](tool-policy-v91.md)接手。远端真实模型测试直接读[两组执行和回传说明](../workflow-agent-service/docs/operations/remote-tool-policy-comparison.md)，先完成无模型部署检查，再启动真实流程。Flyway 自动升级至 V91，Flowable 建表等待迁移完成。已发布版本保持原配置。升级前排空旧版本正在核验的 Run，保留历史残留表且无迁移记录的测试库，另用新空库复测，不开启自动 baseline。上轮改动另见[审查记录](../workflow-agent-service/docs/quality/graph-review-20261226.md)。
 
 Windows 上建议使用较短的仓库目录。若历史测试报告检出时出现 Filename too long，可执行 `git -c core.longpaths=true submodule update --init --recursive`，再用 `python scripts/check-release.py` 核对版本和工作区。
 
 既有邻片超长持久回读与关系观察保持兼容。旧 NATIVE/policy 1 不启用新分页；已有 AgentVersion 不自动切换。启用新路径需已配置的 LangGraph policy 2 和受信 manifest，沿用现有向量与分片。
 
-远端真实验证读 [固定执行说明](../workflow-agent-service/docs/operations/remote-adjacent-evaluation.md)，本次本机没有调用真实模型。生产关系默认 OBSERVE，本地规则不等于模型语义判断；不要仅凭诊断平均分开启过滤。独立数据库回归及限制见 [本轮验收](../workflow-agent-service/docs/quality/adjacent-followup-regression-20261204.md)。
+仅做邻片专项验证时读 [固定执行说明](../workflow-agent-service/docs/operations/remote-adjacent-evaluation.md)，本次本机没有调用真实模型。生产关系默认 OBSERVE，本地规则不等于模型语义判断；不要仅凭诊断平均分开启过滤。独立数据库回归及限制见 [本轮验收](../workflow-agent-service/docs/quality/adjacent-followup-regression-20261204.md)。
 
 本轮修复评测角色输出额度、摘要约束与回答预算预留；Java policy 2 摘要指令同步修复，不新增迁移、不自动更改旧版本。先读[输出预算与 Java＋LangGraph 完整链路验收](../workflow-agent-service/docs/operations/remote-budget-and-e2e-validation.md)，按已核验端点配置独立角色额度并另开批次；真实模型验证仅在远端进行。本机 34 项 Python、18 项 Java 回归通过，[验收记录](../workflow-agent-service/docs/quality/output-summary-budget-regression-20261207.md)不代表真实 E2E 已通过。
 
@@ -81,14 +81,14 @@ docker compose down
 | --- | --- |
 | Compose 数据库、账号 | postgres 镜像读取 POSTGRES_DB/USER/PASSWORD，在空卷首次初始化 |
 | 外部/宿主机 PostgreSQL 建库 | 后端 scripts/local-postgres-init.sql；仅本地开发，由数据库管理员运行；重复执行不重置已有账号密码 |
-| 平台表、租户、角色、权限、内置工具、运行时策略 | 后端 platform-migrations/src/main/resources/db/migration/platform/V*；由 Flyway 启动执行，当前统一至 V85 |
+| 平台表、租户、角色、权限、内置工具、运行时策略 | 后端 platform-migrations/src/main/resources/db/migration/platform/V*；由 Flyway 启动执行，当前统一至 V91 |
 | Flowable 表 | local profile 的 flowable.database-schema-update=true；普通配置为 false，生产迁移另走部署流程 |
 | 初始管理员及平台角色绑定 | PlatformAdminBootstrap；通过上述环境变量启用，不维护明文密码 INSERT |
 | 向量扩展与表 | 后端 db/migration/vector 的 repeatable migration；需要安装 pgvector 的 PostgreSQL，不能直接在普通 postgres 镜像假定扩展存在 |
 | Python 检查点表 | 独立检查点库中调用 initialize_checkpoint_store；不归 Java Flyway，不在 Worker 启动时自动建表 |
 | P-17 / RAG 验收夹具 | 后端 docs/fixtures、测试类和 scripts/test-p17-*.ps1；只导入一次性测试库 |
 
-不要手工逐个执行 V1–V85，也不要将测试库 dump 作为默认初始化数据。Flyway 管理执行顺序和校验和。已执行迁移不可编辑；新增表或必要种子数据必须增加唯一版本的迁移，并保证租户隔离、发布快照不可变和重复升级的行为可验证。
+不要手工逐个执行 V1–V91，也不要将测试库 dump 作为默认初始化数据。Flyway 管理执行顺序和校验和。已执行迁移不可编辑；新增表或必要种子数据必须增加唯一版本的迁移，并保证租户隔离、发布快照不可变和重复升级的行为可验证。
 
 **已有数据库不是首次初始化。** 主分支曾使用另一组 V81/V82；升级前阅读 [分支历史升级说明](../workflow-agent-service/docs/architecture/branch-integration-upgrade-20261128.md)。严格区分正常 migrate 与一次性审计桥接，禁止盲目 repair、删除历史表或常开 outOfOrder。备份和维护窗口按说明执行。
 
