@@ -1,6 +1,6 @@
 # 主子 Agent 第一版交接
 
-本次产品锁定后端 Flyway V94 和配套 Web。应用入口、依赖与启动见 [AI 接手指南](AI-BOOTSTRAP.md)。检出后运行 `git submodule update --init --recursive` 和 `python scripts/check-release.py`，确保使用清单中锁定的两个版本。
+本次产品锁定后端 Flyway V96 和配套 Web。应用入口、依赖与启动见 [AI 接手指南](AI-BOOTSTRAP.md)。检出后运行 `git submodule update --init --recursive` 和 `python scripts/check-release.py`，确保使用清单中锁定的两个版本。
 
 ## 如何使用
 
@@ -14,6 +14,10 @@
 ## 结果与运行保护
 
 本版可在工具策略中选择专家与主管必须一致的输出字段，沿用原有 V93 表结构。旧版本默认不增加字段绑定。详情区分专家是否适用和主任务是否已收到回执，运行审计可按规则命中和兜底选择查询。详见[本轮约束和验收记录](../workflow-agent-service/docs/architecture/agent-delegation-hardening.md)。
+
+## 主子整组模型预算
+
+可在根版本的运行引擎配置里同时设置 Token 总量和人民币费用上限。子任务、改派、重试及独立核验模型共用一份账本，未决用量持续冻结。启用前需要支持发送绑定和计量上界的受信网关。见[设计及两轮交叉审查](../workflow-agent-service/docs/architecture/agent-family-budget.md)和[价格配置、离线复验与真实账单核对](../workflow-agent-service/docs/operations/agent-family-budget.md)。旧版默认不启用。
 
 ## 未知外呼对账
 

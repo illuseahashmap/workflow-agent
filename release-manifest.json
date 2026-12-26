@@ -3,8 +3,8 @@
   "date": "2026-12-26",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "904aab6239c68a7e196743b91210f3d280569bd8",
-    "workflow-agent-web": "737b041d701d233897329e336f25e669d4d41de9"
+    "workflow-agent-service": "b0bc45fb2d49fecf10a4aad89ac588a37d97e83d",
+    "workflow-agent-web": "c6c8934f0061a3710483bc68f7d78dd7848e1957"
   },
   "acceptance": "docs/agent-delegation-v1.md"
 }

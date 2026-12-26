@@ -1,6 +1,6 @@
 # AI 接手入口
 
-本版使用 Flyway V94。[可信外呼核销](workflow-agent-service/docs/operations/version-runtime-and-call-reconciliation.md#v94-签名核销)默认关闭。主子 Agent 第一版已锁定在产品清单。先读[版本范围](docs/agent-delegation-v1.md)和[真实模型验收](workflow-agent-service/docs/operations/remote-agent-delegation.md)。真实模型仅在远端显式启动。
+本版使用 Flyway V96。[整组模型预算](workflow-agent-service/docs/operations/agent-family-budget.md)默认关闭，启用前需确认受信网关、价格和单次计量上界。[可信外呼核销](workflow-agent-service/docs/operations/version-runtime-and-call-reconciliation.md#v94-签名核销)默认关闭。主子 Agent 第一版已锁定在产品清单。先读[版本范围](docs/agent-delegation-v1.md)和[真实模型验收](workflow-agent-service/docs/operations/remote-agent-delegation.md)。真实模型仅在远端显式启动。
 
 V91 工具策略的两组真实模型执行与回传请读[远端验收说明](workflow-agent-service/docs/operations/remote-tool-policy-comparison.md)。
 
