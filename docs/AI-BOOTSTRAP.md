@@ -127,7 +127,7 @@ LangGraph 是显式启用项，启动 Python 不会自动把所有业务切到�
 
 1. 用 `uv sync --project agent-runtime-langgraph --frozen` 安装锁定依赖。
 2. 数据库管理员新建**独立**检查点库，并配置 WORKFLOW_LANGGRAPH_CHECKPOINT_DSN；不要指向 workflow_agent 业务库。迁移账号调用 `initialize_checkpoint_store` 一次。具体命令和权限见后端本地指南。
-3. Java 配置 WORKFLOW_GRAPH_ENABLED=true、WORKFLOW_GRAPH_WORKER_TOKEN、WORKFLOW_GRAPH_ARTIFACT_DIGEST。Python 配置 GRAPH_GATEWAY_URL、GRAPH_WORKER_TOKEN、GRAPH_ARTIFACT_DIGEST、WORKFLOW_LANGGRAPH_CHECKPOINT_DSN。Token 与 artifact 指纹必须两端一致。
+3. Java 配置 WORKFLOW_GRAPH_ENABLED=true、WORKFLOW_GRAPH_WORKER_TOKEN、WORKFLOW_GRAPH_ARTIFACT_DIGEST。Python 配置 GRAPH_GATEWAY_URL、GRAPH_WORKER_TOKEN、GRAPH_ARTIFACT_DIGEST、WORKFLOW_LANGGRAPH_CHECKPOINT_DSN。Token 与 artifact 指纹必须两端一致。新 Worker 须重建指纹。可选 `GRAPH_WORKER_ISOLATED=true` 启用进程隔离，`GRAPH_WORKER_STALL_SECONDS` 默认 120 秒。默认保留线程模式，见[部署手册](../workflow-agent-service/docs/operations/graph-dispatch-host.md)。
 4. 本机 HTTP 联调需两端显式开启 loopback，URL 使用 127.0.0.1；容器服务名不属于 loopback。远程/容器间部署用受控 HTTPS，不把允许任意 HTTP 当作解决方案。
 5. 管理员配置资源账户/绑定，新 AgentVersion 冻结 LANGGRAPH 与对应 artifact 后发布；已有版本仍保持 NATIVE 或其原指纹。
 6. 后端目录运行 `uv run --project agent-runtime-langgraph python -m workflow_agent_runtime`。
