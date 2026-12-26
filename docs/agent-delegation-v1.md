@@ -1,6 +1,6 @@
 # 主子 Agent 第一版交接
 
-本次产品锁定后端 Flyway V93 和配套 Web。应用入口、依赖与启动见 [AI 接手指南](AI-BOOTSTRAP.md)。检出后运行 `git submodule update --init --recursive` 和 `python scripts/check-release.py`，确保使用清单中锁定的两个版本。
+本次产品锁定后端 Flyway V94 和配套 Web。应用入口、依赖与启动见 [AI 接手指南](AI-BOOTSTRAP.md)。检出后运行 `git submodule update --init --recursive` 和 `python scripts/check-release.py`，确保使用清单中锁定的两个版本。
 
 ## 如何使用
 
@@ -15,8 +15,11 @@
 
 本版可在工具策略中选择专家与主管必须一致的输出字段，沿用原有 V93 表结构。旧版本默认不增加字段绑定。详情区分专家是否适用和主任务是否已收到回执，运行审计可按规则命中和兜底选择查询。详见[本轮约束和验收记录](../workflow-agent-service/docs/architecture/agent-delegation-hardening.md)。
 
-## 验收入口
+## 未知外呼对账
 
+平台管理员在「租户管理 → 外呼对账」按主任务或子任务 ID 查找被隔离的模型请求。启用发送绑定后，当前任务和主任务都已结束且受信网关已提供终态证明时，可导入签名文件。只释放对应许可，不改写工作流结果。未绑定请求继续支持双人核销。详见[设计和两轮审查](../workflow-agent-service/docs/architecture/trusted-call-reconciliation.md)及[启用条件和远端验收](../workflow-agent-service/docs/operations/version-runtime-and-call-reconciliation.md#v94-签名核销)。
+
+## 验收入口
 
 [远端真实模型执行与回传](../workflow-agent-service/docs/operations/remote-agent-delegation.md)包含无需模型的检查、制品更新、资源预检、独立测试版本、显式启动和重入条件。本轮真实模型只在远端执行。目标用例为远郊上门服务，预期 `MANUAL_REVIEW`、`AREA-R7`。常规路径共 3 次模型调用，上限 5 次。独立手动用例不验证 RAG 准确率。
 
