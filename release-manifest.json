@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-21",
+  "date": "2026-12-26",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "2d65f686c13b2f1ba3e5e033b7d85cd43ba20d22",
+    "workflow-agent-service": "f03829869a7744e895e653594bd0ab2dd8180c73",
     "workflow-agent-web": "a9c691cfb8f377ef6d3b29cf9cdd9bbb23743a18"
   },
-  "acceptance": "docs/evidence-verification-20261221.md"
+  "acceptance": "docs/graph-review-20261226.md"
 }

@@ -1,8 +1,10 @@
 # AI 接手：从克隆到首次运行
 
-维护日期：2026-12-21。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
+维护日期：2026-12-26。适用于本仓库锁定的前后端组合；这是一份开发环境指南。无需之前的聊天记录、个人磁盘目录、GitHub 登录、模型 Key 或 LangSmith 账号即可启动基础平台。私有仓库、镜像代理或真实 Provider 另按所在环境配置凭据。
 
-本次新增可选的独立原文核验，Flyway 自动升级至 V89，Flowable 建表等待迁移完成。上轮失败后遗留引擎表且无迁移历史的测试库请保留，使用新空库复测。不要开启自动 baseline。按[原文核验远端说明](../workflow-agent-service/docs/operations/remote-evidence-verification.md)运行离线测试和独立演示，默认复用主模型和密钥。
+本次包含独立原文核验、工具参数修复和三轮审查后的修改。Flyway 自动升级至 V90，Flowable 建表等待迁移完成。旧版本保持原配置，工具参数修复需显式授权。上轮失败后遗留引擎表且无迁移历史的测试库请保留，使用新空库复测。不要开启自动 baseline。按[原文核验远端说明](../workflow-agent-service/docs/operations/remote-evidence-verification.md)运行离线测试和独立演示，默认复用主模型和密钥。发布前先排空旧版本正在核验的 Run，参见[审查及验证范围](../workflow-agent-service/docs/quality/graph-review-20261226.md)。
+
+Windows 上建议使用较短的仓库目录。若历史测试报告检出时出现 Filename too long，可执行 `git -c core.longpaths=true submodule update --init --recursive`，再用 `python scripts/check-release.py` 核对版本和工作区。
 
 既有邻片超长持久回读与关系观察保持兼容。旧 NATIVE/policy 1 不启用新分页；已有 AgentVersion 不自动切换。启用新路径需已配置的 LangGraph policy 2 和受信 manifest，沿用现有向量与分片。
 
