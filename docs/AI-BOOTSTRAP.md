@@ -14,8 +14,10 @@ Windows 上建议使用较短的仓库目录。若历史测试报告检出时出
 
 ## 1. 确认拿到完整代码
 
+新环境使用 `main`。已有克隆请先确认工作区干净，在根仓库执行 `git fetch origin --prune`、`git switch main` 和 `git pull --ff-only origin main`，再更新子模块并核对清单。
+
 ```sh
-git clone --branch codex/integration-hardening --recurse-submodules https://github.com/illuseahashmap/workflow-agent.git
+git clone --branch main --recurse-submodules https://github.com/illuseahashmap/workflow-agent.git
 cd workflow-agent
 git submodule update --init --recursive
 git status --short

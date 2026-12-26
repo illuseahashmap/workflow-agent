@@ -4,7 +4,7 @@
 
 Workflow Agent 是一个面向企业业务流程的 Java 工作流平台，将自动化处理、AI Agent 和人工审批纳入同一流程。BPMN 负责保存业务状态，并决定 Agent 何时执行、何时等待审批，以及失败后如何恢复。
 
-[用 Docker Compose 快速启动](#快速启动)
+[用 Docker Compose 快速启动](#快速启动) · [Java 与 Agent 面试题册](https://github.com/illuseahashmap/workflow-agent-service/blob/main/docs/quality/agent-interview-guide.md) · [模拟面试](https://github.com/illuseahashmap/workflow-agent-service/blob/main/docs/quality/agent-mock-interview.md)
 
 <p><img src="docs/images/process-tracking.png" alt="Workflow Agent 流程执行跟踪" width="860"></p>
 

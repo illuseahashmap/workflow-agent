@@ -1,6 +1,6 @@
 # V91 版本工具策略与验收范围
 
-产品分支为 `codex/integration-hardening`。按[接手指南](AI-BOOTSTRAP.md)初始化两个子模块并运行 `python scripts/check-release.py`。提交以 [release-manifest.json](../release-manifest.json) 为准。旧版审查见[上次集成记录](graph-review-20261226.md)。
+产品分支为 `main`。按[接手指南](AI-BOOTSTRAP.md)初始化两个子模块并运行 `python scripts/check-release.py`。提交以 [release-manifest.json](../release-manifest.json) 为准。旧版审查见[上次集成记录](graph-review-20261226.md)。
 
 ## 本轮交付
 
