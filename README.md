@@ -31,6 +31,7 @@ See the [product positioning and goals](docs/product-positioning-and-goals.zh-CN
 - Vue-based process management workspace powered by `bpmn-js`
 - Versioned Agent definitions, encrypted Provider credentials, model execution, controlled tools, run/attempt/step history, and recovery decisions
 - Workflow analytics by version, including completion times, returns, agent failures and agreement with reviewers, with links to individual cases
+- Review disagreements, save synthetic regression cases and check model-only drafts before publication
 - PostgreSQL persistence, Redis coordination, Flyway migrations, and architecture tests
 
 ## Product preview
@@ -62,7 +63,7 @@ flowchart LR
     Service --> PostgreSQL["PostgreSQL"]
     Service --> Redis["Redis"]
     Service --> Agent["Agent Runtime"]
-    Service --> Analysis["Read-only analytics"]
+    Service --> Analysis["Analytics and decision reviews"]
     Analysis --> PostgreSQL
     Agent --> Provider["LLM / local agent provider"]
     Agent --> Tools["Governed tools"]

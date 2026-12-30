@@ -31,6 +31,7 @@ Workflow Agent 是一个面向企业业务流程的 Java 工作流平台，将�
 - 基于 Vue 3 和 `bpmn-js` 的流程管理工作台
 - 版本化 Agent 定义、加密 Provider 凭据、模型执行、受治理工具、运行/尝试/步骤历史与恢复决策
 - 按流程版本分析办结耗时、人工驳回、Agent 失败与人机一致率，从差异记录追到流程实例
+- 人工归类决策差异，保存合成回归样例，发布前验证纯模型草稿
 - PostgreSQL 持久化、Redis 协调、Flyway 迁移与架构约束测试
 
 ## 产品预览
@@ -62,7 +63,7 @@ flowchart LR
     Service --> PostgreSQL["PostgreSQL"]
     Service --> Redis["Redis"]
     Service --> Agent["Agent Runtime"]
-    Service --> Analysis["运行分析 · 只读"]
+    Service --> Analysis["运行分析与差异复核"]
     Analysis --> PostgreSQL
     Agent --> Provider["LLM / 本地 Agent"]
     Agent --> Tools["受治理工具"]
