@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-26",
+  "date": "2026-12-30",
   "productionReady": false,
   "repositories": {
-    "workflow-agent-service": "6d8773807b013b8f31e7fe255c954ffe8c9d5eb0",
-    "workflow-agent-web": "c6c8934f0061a3710483bc68f7d78dd7848e1957"
+    "workflow-agent-service": "5f53350d7e30e4675cc510bcc99cbdcaa238d5d6",
+    "workflow-agent-web": "a8ff06cc1405a8f0ec09f59867ca3416bf95c80f"
   },
   "acceptance": "docs/agent-delegation-v1.md"
 }
