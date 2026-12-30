@@ -12,13 +12,13 @@ Built with Flowable 8, Spring Boot 4, Java 25, Vue 3, PostgreSQL, and Redis.
 
 > Development status: this project is under active development. The multi-tenant workflow platform, BPMN management UI, Agent definitions, Provider configuration, controlled tool execution, and durable Agent run ledger are available. Production hardening continues around recovery, quotas, and observability.
 >
-> Interested in this direction or have related ideas? Feedback, discussion, and collaboration are welcome at [emailnotfound@163.com](mailto:emailnotfound@163.com).
+> To report an issue or suggest a change, see the [contribution guide](CONTRIBUTING.md).
 
 ## Why this project
 
 Most agent builders treat the agent as the orchestrator. Workflow Agent takes the opposite approach: BPMN owns durable business state and governs when an agent may act, wait for a person, invoke a tool, or resume after failure.
 
-The project neither replaces Flowable nor copies Dify. It adds enterprise approval semantics above Flowable OSS and combines them with a durable, governed Agent Runtime.
+The platform adds approvals, assignment rules, agent versioning and audit trails to Flowable OSS. Teams can trace a returned request to the original recommendation and the reviewer’s action.
 
 See the [product positioning and goals](docs/product-positioning-and-goals.zh-CN.md) for the product boundary and staged objectives.
 
@@ -30,51 +30,26 @@ See the [product positioning and goals](docs/product-positioning-and-goals.zh-CN
 - Conditional node assignment rules and reusable rule evaluation
 - Vue-based process management workspace powered by `bpmn-js`
 - Versioned Agent definitions, encrypted Provider credentials, model execution, controlled tools, run/attempt/step history, and recovery decisions
+- Workflow analytics by version, including completion times, returns, agent failures and agreement with reviewers, with links to individual cases
 - PostgreSQL persistence, Redis coordination, Flyway migrations, and architecture tests
 
 ## Product preview
 
-### Login experience
+### Why can finance return a request after a successful agent run?
 
-<p><img src="docs/images/login.png" alt="Login experience"></p>
+The screenshots use synthetic data and aliases for accounts, process instances and trace IDs. The diagram above shows a purchase request awaiting review. Finance returned the first submission. Resubmitting it triggered a second run on the same process instance. Run #10 recommends approval, while finance retains the final decision.
 
-### Workflow definition workspace
+![Run #10 with its recommendation and model output](docs/images/agent-run-detail.png)
 
-<p><img src="docs/images/workflow-definitions.png" alt="Workflow definition workspace"></p>
+[Compare the two runs](docs/images/agent-runs.png) · [Trace the return in the audit log](docs/images/operations-audit.png) · [Walkthrough in Chinese](docs/workflow-analytics.md)
 
-### BPMN modeler and version management
+### Compare workflow versions
 
-<p><img src="docs/images/bpmn-designer.png" alt="BPMN modeler and version management"></p>
+In a separate purchase review sample, three V1 instances produced four successful runs. Reviewers acted on three recommendations and agreed with two. The pending task is excluded. These screenshots use synthetic data and a local mock model. V3 deliberately fails output validation.
 
-### Process instance operations
+![Workflow outcomes, human decisions and agent performance by version](docs/images/workflow-analytics.png)
 
-<p><img src="docs/images/process-instances.png" alt="Process instance operations"></p>
-
-### Execution tracking
-
-[Open the execution tracking screenshot](docs/images/process-tracking.png)
-
-### Tenant access control
-
-<p><img src="docs/images/access-control.png" alt="Tenant access control"></p>
-
-### Representative workflow operations
-
-<p><img src="docs/images/process-start.png" alt="Starting a process instance"></p>
-
-<p><img src="docs/images/assignment-rules.png" alt="Assignment rule workspace"></p>
-
-<p><img src="docs/images/assignment-rule-editor.png" alt="Assignment rule editor"></p>
-
-### Representative Agent operations
-
-<p><img src="docs/images/agent-center.png" alt="Agent center"></p>
-
-<p><img src="docs/images/agent-run-detail.png" alt="Agent run detail and execution ledger"></p>
-
-### Tenant administration
-
-<p><img src="docs/images/tenant-management.png" alt="Tenant management"></p>
+[Workflow definitions](docs/images/workflow-definitions.png) · [Process instances](docs/images/process-instances.png) · [Agent center](docs/images/agent-center.png) · [Analytics guide in Chinese](docs/workflow-analytics.md)
 
 ## Architecture
 
@@ -87,6 +62,8 @@ flowchart LR
     Service --> PostgreSQL["PostgreSQL"]
     Service --> Redis["Redis"]
     Service --> Agent["Agent Runtime"]
+    Service --> Analysis["Read-only analytics"]
+    Analysis --> PostgreSQL
     Agent --> Provider["LLM / local agent provider"]
     Agent --> Tools["Governed tools"]
 ```
@@ -125,6 +102,8 @@ If the repository was cloned without submodules:
 git submodule update --init --recursive
 ```
 
+[Pinned versions](release-manifest.json) · [Analytics walkthrough (Chinese)](docs/workflow-analytics.md) · [Earlier integration checks (Chinese)](docs/integration-release-20261127.md)
+
 ## Repository layout
 
 ```text
@@ -140,7 +119,7 @@ workflow-agent
 ## Roadmap
 
 1. Complete recovery, cancellation, quota, and observability hardening for the Agent Runtime.
-2. Add autonomous nodes, human review, and User Task Copilot without bypassing BPMN ownership.
+2. Extend human review and task assistance to more complex asynchronous and parallel handoffs.
 3. Build a testable Collaborative Process Generator.
 4. Expand knowledge, tools, connectors, and process intelligence.
 
@@ -155,6 +134,3 @@ The project is in its architecture and baseline phase. Start with a focused issu
 ## License
 
 A project license has not been selected yet. Do not treat the current public source as permission for production redistribution until a license is added.
-
-
-[2026-11-27 集成交付与验收边界](docs/integration-release-20261127.md)
